@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Otobüs Koltuk Planı - Düzeltildi</title>
+<style>
+  body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#f4f7f8;
+    font-family: "Segoe UI", Tahoma, Arial;
+  }
+
+  svg{
+    width:1000px; 
+    max-width:95%;
+    height:auto;
+    box-shadow:none; 
+    border-radius:12px;
+    background:transparent;
+    overflow: visible;
+  }
+
+  .bus-body{
+    fill:#f7f9fa; 
+    stroke:#e6e9ea;
+    stroke-width:2;
+  }
+
+  .seat {
+    fill:#ffffff; 
+    stroke:#e6e9ea; 
+    stroke-width:2;
+    rx:8;
+    ry:8;
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,0.05)); 
+    transition: all 0.1s ease-out;
+  }
+
+  .num {
+    font-size:18px;
+    fill:#6b6f74;
+    text-anchor:middle;
+    dominant-baseline:middle;
+    pointer-events:none;
+    font-weight:600;
+  }
+
+.seat.selected-male {
+  fill: #80c6f5; /* Mavi ton */
+  stroke: #6fa0c8;
+  filter: drop-shadow(0 2px 3px rgba(0, 100, 255, 0.2));
+}
+
+.seat.selected-female {
+  fill: #e9a2b9; /* Pembe ton */
+  stroke: #c4879b;
+  filter: drop-shadow(0 2px 3px rgba(255, 0, 120, 0.2));
+}
+
+  .seat.selected {
+    fill: #70c470; 
+    stroke: #5ba05b;
+    filter: drop-shadow(0 2px 2px rgba(0,180,0,0.2));
+  }
+
+  .seat:not(.full-male):not(.full-female):hover {
+    fill: #eaf1f4; 
+    cursor: pointer;
+  }
+
+  .steer-circle { fill:none; stroke:#c7c9cb; stroke-width:3; }
+  .steer-inner { fill:none; stroke:#c7c9cb; stroke-width:2; }
+  .divider-line { stroke:#e9eef0; stroke-width:2; }
+
+   .gender-popup {
+    position:absolute;
+    display:none;
+    background:#fff; border:1px solid #ccc; border-radius:8px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.2); padding:8px;
+    z-index:1000;
+  }
+  .gender-popup button {
+    margin:2px; padding:6px 12px; border:none; border-radius:6px; cursor:pointer;
+    font-weight:600;
+  }
+
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1200 320" xmlns="http://www.w3.org/2000/svg">
+
+  <path class="bus-body" d="M20,20 H980 Q1010,22 1025,40 V260 Q1018,286 998,300 H40 Q25,300 20,285 V40 Q20,30 30,24 Z" />
+
+  <g transform="translate(55,155)">
+    <circle class="steer-circle" cx="0" cy="0" r="30"/>
+    <circle class="steer-inner" cx="0" cy="0" r="10"/>
+    <line x1="0" y1="-10" x2="0" y2="-30" stroke="#c7c9cb" stroke-width="2" />
+    <line x1="-18" y1="10" x2="18" y2="-8" stroke="#c7c9cb" stroke-width="2" />
+  </g>
+
+  <!-- SOL ÜST -->
+  <g id="upper-left" transform="translate(140,30)">
+    <g transform="translate(0,0)">
+      <rect class="seat" x="0" y="0" width="61" height="61" data-seat="3" data-group="A"/>  
+      <rect class="seat" x="0" y="56" width="61" height="61" data-seat="2" data-group="A"/><text class="num" x="22" y="78">2</text>
+    </g>
+    <g transform="translate(64,0)">
+      <rect class="seat" x="0" y="0" width="61" height="61" data-seat="6" data-group="B"/><text class="num" x="22" y="22">6</text>
+      <rect class="seat" x="0" y="56" width="61" height="61" data-seat="5" data-group="B"/><text class="num" x="22" y="78">5</text>
+    </g>
+    <g transform="translate(128,0)">
+      <rect class="seat" x="0" y="0" width="61" height="61" data-seat="9" data-group="C"/><text class="num" x="22" y="22">9</text>
+      <rect class="seat" x="0" y="56" width="61" height="61" data-seat="8" data-group="C"/><text class="num" x="22" y="78">8</text>
+    </g>
+    <g transform="translate(192,0)">
+      <rect class="seat" x="0" y="0" width="61" height="61" data-seat="12" data-group="D"/><text class="num" x="22" y="22">12</text>
+      <rect class="seat" x="0" y="56" width="61" height="61" data-seat="11" data-group="D"/><text class="num" x="22" y="78">11</text>
+    </g>
+    <g transform="translate(256,0)">
+      <rect class="seat" x="0" y="0" width="61" height="61" data-seat="15" data-group="E"/><text class="num" x="22" y="22">15</text>
+      <rect class="seat" x="0" y="56" width="61" height="61" data-seat="14" data-group="E"/><text class="num" x="22" y="78">14</text>
+    </g>
+    <g transform="translate(320,0)">
+      <rect class="seat" x="0" y="0" width="61" height="61" data-seat="18" data-group="F" /><text class="num" x="22" y="22">18</text>
+      <rect class="seat" x="0" y="56" width="61" height="61" data-seat="17" data-group="F" /><text class="num" x="22" y="78">17</text>
+    </g>
+  </g>
+
+  <!-- SAĞ ÜST -->
+  <g id="upper-right" transform="translate(540,30)">
+   <g transform="translate(0,0)">
+    <rect class="seat" x="0" y="0" width="61" height="61" data-seat="21" data-group="G"/><text class="num" x="22" y="22">21</text>
+    <rect class="seat" x="0" y="56" width="61" height="61" data-seat="20" data-group="G"/><text class="num" x="22" y="78">20</text>
+  </g>
+
+     <g transform="translate(64,0)">
+    <rect class="seat" x="0" y="0" width="61" height="61" data-seat="24" data-group="H"/><text class="num" x="22" y="22">24</text>
+    <rect class="seat" x="0" y="56" width="61" height="61" data-seat="23" data-group="H"/><text class="num" x="22" y="78">23</text>
+  </g>
+
+     <g transform="translate(128,0)">
+    <rect class="seat" x="0" y="0" width="61" height="61" data-seat="27" data-group="I"/><text class="num" x="22" y="22">27</text>
+    <rect class="seat" x="0" y="56" width="61" height="61" data-seat="26" data-group="I"/><text class="num" x="22" y="78">26</text>
+  </g>
+
+     <g transform="translate(192,0)">
+    <rect class="seat" x="0" y="0" width="61" height="61" data-seat="30" data-group="J"/><text class="num" x="22" y="22">30</text>
+    <rect class="seat" x="0" y="56" width="61" height="61" data-seat="29" data-group="J"/><text class="num" x="22" y="78">29</text>
+  </g>
+
+   <g transform="translate(256,0)">
+    <rect class="seat" x="0" y="0" width="61" height="61" data-seat="33" data-group="K"/><text class="num" x="22" y="22">33</text>
+    <rect class="seat" x="0" y="56" width="61" height="61" data-seat="32" data-group="K"/><text class="num" x="22" y="78">32</text>
+  </g>
+
+    <!-- EKLENEN KOLON: 35-36 -->
+    <g transform="translate(320,0)">
+    <rect class="seat" x="0" y="0" width="61" height="61" data-seat="36" data-group="L"/><text class="num" x="22" y="22">36</text>
+    <rect class="seat" x="0" y="56" width="61" height="61" data-seat="35" data-group="L"/><text class="num" x="22" y="78">35</text>
+  </g>
+    <!-- EKLENEN KOLON: 39-40 -->
+   <g transform="translate(384,0)">
+    <rect class="seat" x="0" y="0" width="61" height="61" data-seat="40" data-group="M"/><text class="num" x="22" y="22">40</text>
+    <rect class="seat" x="0" y="56" width="61" height="61" data-seat="39" data-group="M"/><text class="num" x="22" y="78">39</text>
+  </g>
+  </g>
+
+
+  <!-- ALT SIRALAR -->
+  <g id="bottom-left" transform="translate(140,200)">
+    <g transform="translate(0,0)"><rect class="seat" width="61" height="61" data-seat="1"/><text class="num" x="22" y="22">1</text></g>
+    <g transform="translate(64,0)"><rect class="seat" width="61" height="61" data-seat="4"/><text class="num" x="22" y="22">4</text></g>
+    <g transform="translate(128,0)"><rect class="seat" width="61" height="61" data-seat="7"/><text class="num" x="22" y="22">7</text></g>
+    <g transform="translate(192,0)"><rect class="seat" width="61" height="61" data-seat="10"/><text class="num" x="22" y="22">10</text></g>
+    <g transform="translate(256,0)"><rect class="seat" width="61" height="61" data-seat="13"/><text class="num" x="22" y="22">13</text></g>
+    <g transform="translate(320,0)"><rect class="seat" width="61" height="61" data-seat="16"/><text class="num" x="22" y="22">16</text></g>
+  </g>
+
+  <g id="bottom-right" transform="translate(540,200)">
+    <g transform="translate(0,0)"><rect class="seat" width="61" height="61" data-seat="19"/><text class="num" x="22" y="22">19</text></g>
+    <g transform="translate(64,0)"><rect class="seat" width="61" height="61" data-seat="22"/><text class="num" x="22" y="22">22</text></g>
+    <g transform="translate(128,0)"><rect class="seat" width="61" height="61" data-seat="25"/><text class="num" x="22" y="22">25</text></g>
+    <g transform="translate(192,0)"><rect class="seat" width="61" height="61" data-seat="28"/><text class="num" x="22" y="22">28</text></g>
+    <g transform="translate(256,0)"><rect class="seat" width="61" height="61" data-seat="31"/><text class="num" x="22" y="22">31</text></g>
+    <g transform="translate(320,0)"><rect class="seat" width="61" height="61" data-seat="34"/><text class="num" x="22" y="22">34</text></g>
+
+    <!-- Yeni eklenen 37 numaralı koltuk -->
+    <g transform="translate(384,0)">
+      <rect class="seat" width="61" height="61" data-seat="37"/>
+      <text class="num" x="22" y="22">37</text>
+    </g>
+  
+  <!-- ARKA SIRA -->
+  <g id="back-row" transform="translate(920, 100)">
+   
+    
+    <g transform="translate(0,60)">
+      <rect class="seat" width="61" height="61" data-seat="39"/><text class="num" x="22" y="22">39</text>
+    </g>
+   
+  </g>
+
+  <line class="divider-line" x1="140" y1="190" x2="900" y2="190" />
+</svg>
+ <button id="confirm-btn">Onayla ve Devam Et</button>
+<div id="popup" class="gender-popup">
+  <button class="male-btn">Erkek</button>
+  <button class="female-btn">Kadın</button>
+</div>
+<script>
+const seats = document.querySelectorAll('.seat');
+const popup = document.getElementById('popup');
+const maxSelections = 4;
+let selectedCount = 0;
+let currentSeat = null;
+
+// Önce koltukları boş olarak göster
+seats.forEach(seat => {
+  seat.classList.remove('selected-male', 'selected-female', 'selected');
+});
+
+// Angular’dan gelen koltuk verilerini yakala
+window.addEventListener('message', event => {
+  if(event.data?.type === 'SEAT_DATA') {
+    const apiSeats = event.data.seats;
+
+    apiSeats.forEach(s => {
+      const seatEl = document.querySelector(`.seat[data-seat="${s.no}"]`);
+      if (!seatEl) return;
+
+      if(s.isSold) {
+        if(s.genderLock === 'Male') seatEl.classList.add('selected-male');
+        if(s.genderLock === 'Female') seatEl.classList.add('selected-female');
+        seatEl.style.cursor = 'not-allowed'; // dolu koltuk tıklanamasın
+      } else {
+        seatEl.classList.remove('selected-male', 'selected-female');
+      }
+    });
+  }
+});
+
+// Koltuk tıklama popup işlemleri (mevcut kod)
+seats.forEach(seat => {
+  seat.addEventListener('click', e => {
+    e.stopPropagation();
+    if(seat.classList.contains('selected-male') || seat.classList.contains('selected-female')){
+      return; // dolu koltuk seçilemez
+    }
+    const seatGroup = seat.getAttribute('data-group');
+    const groupSeats = document.querySelectorAll(`.seat[data-group="${seatGroup}"]`);
+
+    let allowedGender = null;
+    groupSeats.forEach(s => {
+      if (s !== seat) {
+        if (s.classList.contains('selected-male')) allowedGender = 'male';
+        if (s.classList.contains('selected-female')) allowedGender = 'female';
+      }
+    });
+
+    if (selectedCount >= maxSelections) {
+      alert(`En fazla ${maxSelections} koltuk seçebilirsiniz!`);
+      popup.style.display = 'none';
+      return;
+    }
+
+    currentSeat = seat;
+    const rect = seat.getBoundingClientRect();
+    popup.style.left = `${rect.right + window.scrollX + 10}px`;
+    popup.style.top = `${rect.top + window.scrollY}px`;
+    popup.style.display = 'block';
+
+    const maleBtn = popup.querySelector('.male-btn');
+    const femaleBtn = popup.querySelector('.female-btn');
+
+    maleBtn.disabled = (allowedGender === 'female');
+    femaleBtn.disabled = (allowedGender === 'male');
+
+    maleBtn.style.opacity = maleBtn.disabled ? 0.4 : 1;
+    femaleBtn.style.opacity = femaleBtn.disabled ? 0.4 : 1;
+  });
+});
+
+// Popup cinsiyet seçimi
+popup.querySelector('.male-btn').addEventListener('click', () => {
+  if (currentSeat && !popup.querySelector('.male-btn').disabled) {
+    currentSeat.classList.add('selected-male');
+    selectedCount++;
+    popup.style.display = 'none';
+    currentSeat = null;
+  }
+});
+popup.querySelector('.female-btn').addEventListener('click', () => {
+  if (currentSeat && !popup.querySelector('.female-btn').disabled) {
+    currentSeat.classList.add('selected-female');
+    selectedCount++;
+    popup.style.display = 'none';
+    currentSeat = null;
+  }
+});
+
+document.addEventListener('click', e => {
+  if (!popup.contains(e.target) && !e.target.classList.contains('seat')) {
+    popup.style.display = 'none';
+  }
+});
+
+// Onayla butonu
+document.getElementById('confirm-btn').addEventListener('click', () => {
+  const selectedSeats = Array.from(document.querySelectorAll('.selected-male, .selected-female'))
+    .map(seat => ({
+      seat: seat.getAttribute('data-seat'),
+      gender: seat.classList.contains('selected-male') ? 'male' : 'female'
+    }));
+
+  window.parent.postMessage({
+    type: 'SEATS_SELECTED',
+    journeyId: 1, // bunu Angular’dan dinamik alabilirsin
+    seats: selectedSeats
+  }, '*');
+});
+</script>
+
+
+
+</body>
+</html>

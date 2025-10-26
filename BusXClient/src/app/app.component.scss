@@ -1,0 +1,146 @@
+
+  * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background-color: #f8f8f8;
+  color: #222;
+}
+
+/* Header */
+.header {
+  background-color: #ffd300;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.4rem;
+  color: #002b5c;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.currency {
+  background: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.user-icon {
+  font-size: 1.2rem;
+}
+
+/* Hero section */
+.hero {
+  background-color: #002b5c;
+  color: #fff;
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.hero h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+/* Search box */
+.search-box {
+  background-color: #fff;
+  color: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 800px;
+  margin: 0 auto 40px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.search-box input[type="text"],
+.search-box input[type="date"] {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  width: 150px;
+}
+
+.swap {
+  font-size: 1.3rem;
+}
+
+.btn {
+  background-color: #ffd300;
+  border: none;
+  color: #002b5c;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: #ffca00;
+}
+
+/* Benefits */
+.benefits {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.benefit {
+  max-width: 220px;
+}
+
+.benefit strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+/* Info section */
+.info {
+  background: #fff;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.info .busx-logo {
+  width: 120px;
+  margin-bottom: 15px;
+}
+
+/* Footer */
+.footer {
+  background-color: #002b5c;
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+  font-size: 0.9rem;
+  margin-top: 20px;
+}
+

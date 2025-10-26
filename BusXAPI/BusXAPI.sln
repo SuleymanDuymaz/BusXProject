@@ -1,0 +1,71 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36203.30
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core", "Core", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BusXAPI.Domain", "Core\BusXAPI.Domain\BusXAPI.Domain.csproj", "{8D6B7D73-6F36-410D-9F83-296CE3EB12B9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BusXAPI.Application", "Core\BusXAPI.Application\BusXAPI.Application.csproj", "{9F4F1C20-4551-4BE7-ADE5-C3AC0F373D69}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{23536F6B-0502-461C-BE40-E3D37E56FB85}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BusXAPI.Infrastructure", "Infrastructure\BusXAPI.Infrastructure\BusXAPI.Infrastructure.csproj", "{4A254578-1ED4-4D1F-8D4D-5621D686E144}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BusXAPI.Persistence", "Infrastructure\ECommerceAppAPI.Persistence\BusXAPI.Persistence.csproj", "{1B8EF172-B583-4F97-95B0-8638FC0E2A44}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Presentation", "Presentation", "{428B9A23-22DB-4CBC-9618-01AE07EF56BD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BusXAPI.API", "BusXAPI.API\BusXAPI.API.csproj", "{67F8053F-988B-467D-A227-C1FC24AEF7AE}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Main", "Main", "{76A36DCE-1D90-47D2-A0BA-A6575931DB7C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BusXAPI.Main", "Main\BusXAPI.Main\BusXAPI.Main.csproj", "{04E6733E-CECA-4A3E-A94E-7A0EB4936A1D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8D6B7D73-6F36-410D-9F83-296CE3EB12B9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8D6B7D73-6F36-410D-9F83-296CE3EB12B9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8D6B7D73-6F36-410D-9F83-296CE3EB12B9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8D6B7D73-6F36-410D-9F83-296CE3EB12B9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9F4F1C20-4551-4BE7-ADE5-C3AC0F373D69}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9F4F1C20-4551-4BE7-ADE5-C3AC0F373D69}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9F4F1C20-4551-4BE7-ADE5-C3AC0F373D69}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9F4F1C20-4551-4BE7-ADE5-C3AC0F373D69}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4A254578-1ED4-4D1F-8D4D-5621D686E144}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4A254578-1ED4-4D1F-8D4D-5621D686E144}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4A254578-1ED4-4D1F-8D4D-5621D686E144}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4A254578-1ED4-4D1F-8D4D-5621D686E144}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1B8EF172-B583-4F97-95B0-8638FC0E2A44}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1B8EF172-B583-4F97-95B0-8638FC0E2A44}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1B8EF172-B583-4F97-95B0-8638FC0E2A44}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1B8EF172-B583-4F97-95B0-8638FC0E2A44}.Release|Any CPU.Build.0 = Release|Any CPU
+		{67F8053F-988B-467D-A227-C1FC24AEF7AE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{67F8053F-988B-467D-A227-C1FC24AEF7AE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{67F8053F-988B-467D-A227-C1FC24AEF7AE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{67F8053F-988B-467D-A227-C1FC24AEF7AE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{04E6733E-CECA-4A3E-A94E-7A0EB4936A1D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{04E6733E-CECA-4A3E-A94E-7A0EB4936A1D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{04E6733E-CECA-4A3E-A94E-7A0EB4936A1D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{04E6733E-CECA-4A3E-A94E-7A0EB4936A1D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{8D6B7D73-6F36-410D-9F83-296CE3EB12B9} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{9F4F1C20-4551-4BE7-ADE5-C3AC0F373D69} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{4A254578-1ED4-4D1F-8D4D-5621D686E144} = {23536F6B-0502-461C-BE40-E3D37E56FB85}
+		{1B8EF172-B583-4F97-95B0-8638FC0E2A44} = {23536F6B-0502-461C-BE40-E3D37E56FB85}
+		{67F8053F-988B-467D-A227-C1FC24AEF7AE} = {428B9A23-22DB-4CBC-9618-01AE07EF56BD}
+		{04E6733E-CECA-4A3E-A94E-7A0EB4936A1D} = {76A36DCE-1D90-47D2-A0BA-A6575931DB7C}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {36E79CE7-20E4-44BE-89A8-7740930B3900}
+	EndGlobalSection
+EndGlobal

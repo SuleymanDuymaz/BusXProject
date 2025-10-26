@@ -1,0 +1,44 @@
+  <div class="container">
+    <header class="navbar">
+      <div class="logo">BusX</div>
+      <div class="nav-right">
+        <a href="#">Yardım</a>
+        <a href="#">Üye Girişi</a>
+      </div>
+    </header>
+    <section class="search-bar">
+      <select [(ngModel)]="fromStationId">
+        <option value="" disabled selected>Kalkış Seçin</option>
+        <option *ngFor="let station of stations" [value]="station.id">
+          {{ station.name }}
+        </option>
+      </select>
+
+      <select [(ngModel)]="toStationId">
+        <option value="" disabled selected>Varış Seçin</option>
+        <option *ngFor="let station of stations" [value]="station.id">
+          {{ station.name }}
+        </option>
+      </select>
+
+      <input type="date" [(ngModel)]="journeyDate">
+      <button (click)="search()">Ara</button>
+    </section>
+
+    <section class="results" *ngIf="journeys.length > 0">
+      <div class="bus-card" *ngFor="let journey of journeys">
+        <div class="company">🚌 {{ journey.provider }}</div>
+        <div class="info">
+          <p><strong>{{ journey.departure }}</strong> | 
+            {{ getStationName(journey.fromStationId) }} → {{ getStationName(journey.toStationId) }}
+          </p>
+          <p>Tarih: {{ journey.date }} | Fiyat: {{ journey.basePrice | currency:'TRY':'symbol' }}</p>
+        </div>
+        <button class="select">KOLTUK SEÇ</button>
+      </div>
+    </section>
+
+    <section *ngIf="journeys.length === 0 && fromStationId && toStationId && journeyDate">
+      <p>Seçilen kriterlere uygun yolculuk bulunamadı.</p>
+    </section>
+  </div>

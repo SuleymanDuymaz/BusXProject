@@ -1,0 +1,14 @@
+<div class="ticket-container">
+  <h2>Bilet Ödeme</h2>
+  <div class="form-group">
+    <label for="passengerName">Yolcu Adı</label>
+    <input
+      id="passengerName"
+      type="text"
+      maxlength="50"
+      placeholder="Yolcu adı"
+      [(ngModel)]="passengerName"
+    />
+  </div>
+  <button type="button" (click)="pay()">Ödemeyi Tamamla</button>
+</div>

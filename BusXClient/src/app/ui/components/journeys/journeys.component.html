@@ -1,0 +1,45 @@
+<section class="offers">
+  <div class="offer-card">
+    <h3>Otel Rezervasyonu</h3>
+    <p>300 TL İndirim Kodu!</p>
+    <button>Detaylı Bilgi</button>
+  </div>
+  <div class="offer-card">
+    <h3>Otobüs Bileti</h3>
+    <p>Seçili Firmalarda İndirim!</p>
+    <button>Detaylı Bilgi</button>
+  </div>
+  <div class="offer-card">
+    <h3>Araç Kiralama</h3>
+    <p>250 TL İndirim!</p>
+    <button>Detaylı Bilgi</button>
+  </div>
+</section>
+
+<section class="results">
+  <div *ngIf="!isLoading && journeys.length > 0">
+    <div *ngFor="let journey of journeys" class="bus-card">
+
+      <div class="bus-card-header">
+        <div class="company">🚌 {{ journey.provider }}</div>
+        <div class="info">
+          <p><strong>{{ journey.departure }}</strong> | {{ journey.fromStation }} → {{ journey.toStation }}</p>
+          <p>({{ journey.duration }}) | {{ journey.seatType }}</p>
+        </div>
+        <div class="price">{{ journey.basePrice }}</div>
+        <button class="select" (click)="pickSeat(journey.id)">Koltuk Seç</button>
+      </div>
+
+     <div *ngIf="selectedJourneyId === journey.id" class="seat-svg-container">
+  <div class="seat-svg-title">
+    <p>22:00:00 - 1000 TL</p>
+    <button class="select">Koltuk Seç</button>
+  </div>
+
+
+<iframe src="assets/2+1SVG.html" width="100%" height="400px" frameborder="0"></iframe>
+</div>
+
+    </div>
+  </div>
+</section>
