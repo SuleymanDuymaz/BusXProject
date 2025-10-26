@@ -1,0 +1,22 @@
+Bu proje Atlas Yazılım'ın vaka çalışması için oluşturulmuş bir projedir. Projede .Net Core(8) Web Apı ve Angular Js tercih edilmiştir. Angular tercih edilmesinin sebebi çok fazla ulaşılabilir kaynak barındırması
+ve aynı zamanda güncel teknolojiler sunmasıdır. Bunlara ek olarak büyük çaplı projelerde moduler ve component bazlı mimari yapısıyla hem projeyi geliştirmeyi kolaylaştırması hem de son kullanıcılar için hızlı ve
+güzel deneyimler oluşturmasıdır. Back-End olarak Core 8 Api tercih edildi. Onion Architecture mimari temelinde yazılan bu proje Entity Framework Core ile desteklenerek veri tabanından bağımsız olarak geliştirme ve
+sorgulama imkanı sağlıyor. Örneğin projeyi geliştiriken ilk olarak daha hakim olduğum Sql Server üzerinde projeyi ve veritabanını çalıştırırken daha sonra çok basit birkaç kod değişikliği ile SQLite' a geçirmemi
+sağladı.Repository Design Pattern ile desteklenen bu yapı projenin karmaşık hale gelip büyüdüğü noktalarda esnek çalışma imkanı sağlama ve Mikroservis Mimarisi yaklaşımına altyapı oluşturuyor.Core katmanı altında
+Domain alanında projede kullanılan tüm Entity ler tutuluyor ve yürrütülmesi sağlanıyor.Repository altında ise bu verilere temel erişim mantığı belirleniyor. Burada interface yaklaşımı çokça kullanılarak SOLID
+yaklaşımına uygun bir zemin hazırlanıyor hem de ilerleyen dönemlerde veriye erişim mantığı Entity Framework ten Dapper ya da direkt SQL üzerinden olacak olursa burada esneklik sağlayan bir yapı oluşuyor.Klasörleme
+yapısı ile de her bir Entity in okuma ve yazma imzaları atılıyor. Veri tabanından okuma yapılacağı zaman ve yazma yapılacağı zaman farklı interfacelerden implement ediliyor çünkü CQRS ile ileride farklı veeri
+tabanları üzerinden işlemler yapılabilir ve geliştirilebilir bir zemin sağlıyor. Metodlara genel olarak tracking mekanizması ile veri tabanından geldiği kullanıldığı ana kadar takip edilme mekanızması enjekte
+ediliyor. Böylelikle veri üzerinde manipülasyon yapıp yapamayacağımı önceden belirtiyoruz.Infrastructure katmanında ise BusXAPI.Persistence alanında veri tabanına nasıl erişileceği Concerete şekilde kullanılıyor
+ve veriyer erişim kodlar ekleniyor. Bu alanda kullanılan Dependency Injection çözümlemeleri yapılıyor ve klasör yapısı ile her bir repostorynin ek olarak almak isteyeceği iş mantıkları ve fonksiyonlar burada
+ekleniyor.Presentation katmanında ise API projemiz var ve bu proje diğer katmanlar üzeirnden haberleşerek dış dünyaya veri açıyor.Program.cs üzererinden gerekli kaynakları loglamaları sağlayarak Controleler
+düzeyinde dış dünyaya end pointler ile veri açıyor. Main katmanı ise benim bu katmanlara ek olarak eklediğim bir katman Burada bu proje bazlı değil yazabileceğim tüm projeleri ilgilendiren bir yapı burada kuruluyor.
+Interceptors ile tüm projelerde kullanılacak yetkilendirme,cache opeasyonu,loglama işlemlerini burada yapıyorum. Interceptors metodun önünde mi sonunda mı çalışacağına göre bilgiler ile uygulanıyor. Angular 
+yapısında ise moduler bir yapı kullandım. Her modül üst modülü çağıracak şekilde tasarlandığı için lazy loading yapısı kuruluyor ve son kullanıcı deneyimi açısından hızlı bir sistem elde ediliyor.
+Geliştiriciler için de anlaşılabilir yapı oluşturuyor.src>app>services altında HttpClientService base class oluşturuluyor ve atılacak tüm http istekleri buradan yönlendiriliyor. CRUD işlemleri buradan sağlanıyor
+.JourneyService,SeatService,StationService,TicketService alanları burayı implemt ediyor. Src>app>ui> altında home,journeyticket alanları bulunuyor. Proje başlayınca Home alanında başlıyor ve arama işlemi ile 
+gideceği rotayı seçtikten sonra gerekli parametreler ile Joruney alanlarını görüntüleyipp daha sonra buradan koltuk seçip bilet alabiliyor. Burada ki tü kaynaklar veri tabanından geliyor. Veri tabanı ise Data 
+klasörü içerinde olan BusX.db SQLite veri tabanıdır. Api üzerinde /api/journeys, /api/journeys/{id}/seats , /api/Tickets , /api/Tickets/checkout ve api/Stations alanları Swagger ve Postman üzerinden kullanılmaya
+hazırdır. (SQLite bağlantısında problem olursa dosyanın yolu BusXAPI>Persistence>Context>BusXDbContext içinde UseSqlite alanında Local bilgisayarınızdaki yola göre düzenlenmelidir.) İş kuralları hem Client
+üzerinden hem de Back-end alanından doğrulamaya tabi tutarak kodlanmıştır. Örneğin 4 ten fazla koltuk alınamaz ya da farklı cinsiyetin yanına koltuk alınamaz şekilde hem client hem de back end alanında korunmaya 
+alınmıştır.
